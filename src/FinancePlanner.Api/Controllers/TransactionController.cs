@@ -6,7 +6,7 @@ public class TransactionController(TransactionService transactionService) : Cont
 {
     [HttpPost]
     [Route("income")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> IncomeAsync(TransactionDto request, CancellationToken cancellationToken)
     {
@@ -16,7 +16,7 @@ public class TransactionController(TransactionService transactionService) : Cont
     
     [HttpPost]
     [Route("expenses")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ExpensesAsync(TransactionDto request, CancellationToken cancellationToken)
     {
@@ -26,7 +26,7 @@ public class TransactionController(TransactionService transactionService) : Cont
     
     [HttpGet]
     [Route("expenses")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetExpensesAsync()
     {
@@ -35,7 +35,7 @@ public class TransactionController(TransactionService transactionService) : Cont
     
     [HttpGet]
     [Route("income")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetIncomeAsync()
     {

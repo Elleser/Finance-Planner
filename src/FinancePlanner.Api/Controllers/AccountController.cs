@@ -6,7 +6,7 @@ public class AccountController : ControllerBase
 {
     [HttpPost]
     [Route("create")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> CreateAccountAsync()
     {
@@ -15,7 +15,7 @@ public class AccountController : ControllerBase
     
     [HttpGet]
     [Route("get")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetAccountAsync()
     {
@@ -24,7 +24,7 @@ public class AccountController : ControllerBase
     
     [HttpPut]
     [Route("update")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> UpdateAccountAsync()
     {
@@ -33,7 +33,7 @@ public class AccountController : ControllerBase
     
     [HttpDelete]
     [Route("delete")]
-    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteAccountAsync()
     {

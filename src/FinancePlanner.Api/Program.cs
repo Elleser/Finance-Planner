@@ -25,6 +25,8 @@ builder.Services.AddScoped<TransactionService>();
 
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
+builder.Services.AddScoped<AuthService>();
+
 builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
