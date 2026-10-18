@@ -1,17 +1,6 @@
-using FinancePlanner.Api;
-using FinancePlanner.Api.Application.Interfaces;
-using FinancePlanner.Api.Application.Services;
-using FinancePlanner.Api.Infrastructure;
-using FinancePlanner.Api.Infrastructure.Context;
-using FinancePlanner.Api.Infrastructure.Repositories;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-var configuration = builder.Configuration.Get<AppSettings>();
 
 builder.Services
     .AddOptionsWithValidateOnStart<AppSettings>()
@@ -34,8 +23,32 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 builder.Services.AddScoped<TransactionService>();
 
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Version = "v1",
+        Title = "Finance-Planer API",
+        Description = "Swagger для финансового планировщика",
+        TermsOfService = new Uri("https://example.com/terms"),
+        Contact = new OpenApiContact
+        {
+            Name = "Example Contact",
+            Url = new Uri("https://example.com/contact")
+        },
+        License = new OpenApiLicense
+        {
+            Name = "Example License",
+            Url = new Uri("https://example.com/license")
+        }
+    });
+});
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -44,6 +57,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    
+    app.UseSwagger();
+    app.UseSwaggerUI();
     
     await using var scope = app.Services.CreateAsyncScope();
 

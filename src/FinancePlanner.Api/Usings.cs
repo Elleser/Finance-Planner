@@ -1,0 +1,13 @@
+global using FinancePlanner.Api;
+global using FinancePlanner.Api.Application.Interfaces;
+global using FinancePlanner.Api.Application.Services;
+global using FinancePlanner.Api.Infrastructure;
+global using FinancePlanner.Api.Infrastructure.Repositories;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Options;
+global using FinancePlanner.Api.Domain.Entities;
+global using FinancePlanner.Api.Domain.Enums;
+global using FinancePlanner.Api.Domain.Dtos;
+global using Microsoft.AspNetCore.Mvc;
+global using FinancePlanner.Api.Infrastructure.Persistence;
+global using Microsoft.OpenApi;

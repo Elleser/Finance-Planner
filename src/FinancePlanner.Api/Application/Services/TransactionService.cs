@@ -1,18 +1,7 @@
-using FinancePlanner.Api.Application.Interfaces;
-using FinancePlanner.Api.Domain.Dtos;
-using FinancePlanner.Api.Domain.Entities;
-
 namespace FinancePlanner.Api.Application.Services;
 
-public class TransactionService
+public class TransactionService(IUnitOfWork unitOfWork)
 {
-    private readonly IUnitOfWork _unitOfWork;
-    
-    public TransactionService(IUnitOfWork unitOfWork)
-    {
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<Guid> CreateTransaction(TransactionDto transactionDto, CancellationToken cancellationToken)
     {
         var transaction = new Transaction
@@ -21,9 +10,9 @@ public class TransactionService
             Type = transactionDto.Type,
         };
 
-        await _unitOfWork.Transactions.AddAsync(transaction, cancellationToken);
+        await unitOfWork.Transactions.AddAsync(transaction, cancellationToken);
         
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         
         return transaction.Id;
     }

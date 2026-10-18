@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinancePlanner.Api", "src\FinancePlanner.Api\FinancePlanner.Api.csproj", "{9241F98D-E99F-4722-93C8-B72AEECD089F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinancePlanner.Tests", "src\FinancePlanner.Tests\FinancePlanner.Tests.csproj", "{F8261B35-3249-476E-AA89-9D2D23289CFB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,11 +31,24 @@ Global
 		{9241F98D-E99F-4722-93C8-B72AEECD089F}.Release|x64.Build.0 = Release|Any CPU
 		{9241F98D-E99F-4722-93C8-B72AEECD089F}.Release|x86.ActiveCfg = Release|Any CPU
 		{9241F98D-E99F-4722-93C8-B72AEECD089F}.Release|x86.Build.0 = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|x64.Build.0 = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Debug|x86.Build.0 = Debug|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|x64.ActiveCfg = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|x64.Build.0 = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|x86.ActiveCfg = Release|Any CPU
+		{F8261B35-3249-476E-AA89-9D2D23289CFB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9241F98D-E99F-4722-93C8-B72AEECD089F} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{F8261B35-3249-476E-AA89-9D2D23289CFB} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

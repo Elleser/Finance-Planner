@@ -1,7 +1,4 @@
-using FinancePlanner.Api.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
-
-namespace FinancePlanner.Api.Infrastructure.Context;
+namespace FinancePlanner.Api.Infrastructure.Persistence;
 
 public class FinanceDbContext : DbContext
 {
@@ -24,13 +21,25 @@ public class FinanceDbContext : DbContext
             entity.HasOne(t => t.Account)
                 .WithMany(a => a.Transactions)
                 .HasForeignKey(t => t.AccountId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             // Точность денежного значения
             entity.Property(t => t.Amount)
                 .HasPrecision(18, 2);
         });
+
+        modelBuilder.Entity<Account>(entity =>
+        {
+            entity.HasOne(a => a.User)
+                .WithMany(u => u.Accounts)
+                .HasForeignKey(a => a.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+        
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasIndex(u => u.Email)
+                .IsUnique();
+        });
     }
-    
-    
 }

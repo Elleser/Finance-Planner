@@ -1,5 +1,3 @@
-using FinancePlanner.Api.Domain.Enums;
-
 namespace FinancePlanner.Api.Domain.Entities;
 
 public class Transaction

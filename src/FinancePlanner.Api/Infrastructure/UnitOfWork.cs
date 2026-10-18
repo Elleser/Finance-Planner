@@ -1,5 +1,4 @@
-using FinancePlanner.Api.Application.Interfaces;
-using FinancePlanner.Api.Infrastructure.Context;
+using FinancePlanner.Api.Infrastructure.Persistence;
 
 namespace FinancePlanner.Api.Infrastructure;
 
