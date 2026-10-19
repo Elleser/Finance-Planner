@@ -23,4 +23,15 @@ public class AuthContoller : ControllerBase
             StatusCodes.Status201Created,
             new { userId });
     }
+    
+    [HttpPost("login")]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Register([FromBody] LoginRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var userId = await _authService.LoginAsync(request, cancellationToken);
+        
+        return Ok(userId);
+    }
 }

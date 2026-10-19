@@ -11,3 +11,6 @@ global using FinancePlanner.Api.Domain.Dtos;
 global using Microsoft.AspNetCore.Mvc;
 global using FinancePlanner.Api.Infrastructure.Persistence;
 global using Microsoft.OpenApi;
+global using Microsoft.AspNetCore.Diagnostics;
+global using FinancePlanner.Api.Domain.Exceptions;
+global using Microsoft.AspNetCore.Identity;
